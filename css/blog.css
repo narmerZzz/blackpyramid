@@ -1,0 +1,252 @@
+/* Misaki Gothic */
+@font-face {
+  font-family: "Misaki Gothic";
+  src: url("../fonts/misaki_gothic/misaki_gothic.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* DotGothic16 */
+@font-face {
+    font-family: "DotGothic16";
+    src: url("../fonts/DotGothic16/DotGothic16-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* base font */
+body {
+  font-family: "Misaki Gothic", monospace;
+  font-size: 16px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+/* font of blog */
+body.blog-detail {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 14px 36px;
+    display: grid;
+    justify-items: center;
+    align-items: start;
+    color: #0f380f;
+}
+
+/* font of article */
+#article {
+    font-family: "DotGothic16", sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.05em;
+}
+
+.report-layout {
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.paper {
+    position: relative;
+    isolation: isolate;
+    width: min(760px, 100%);
+    min-width: 0;
+    padding: 48px clamp(20px, 6vw, 56px) 32px;
+    background: #c4cfa1;
+    box-shadow: inset -3px -3px #83976b, inset 3px 3px #e1e7c7;
+    overflow-wrap: anywhere
+}
+
+.paper::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    z-index: -1;
+    border: 2px solid #526a45;
+    pointer-events: none
+}
+
+.masthead {
+    text-align: center;
+    padding: 0 0 16px
+}
+
+/* icon */
+.header-icon {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.header-icon img {
+  width: 120px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: stretch;
+}
+
+.game-frame {
+    position: relative;
+    min-width: 0;
+    padding: 16px;
+    isolation: isolate;
+
+    border: 6px double #0f380f;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 #0f380f;
+}
+
+.title-frame {
+    display: flex;
+    align-items: center;
+}
+
+.blog-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.masthead div {
+    font-size: clamp(24px, 5vw, 36px);
+    letter-spacing: .12em;
+    font-weight: bold
+}
+
+.masthead small {
+    display: block;
+    font-size: 20px;
+    letter-spacing: .12em;
+    margin-top: 8px;
+}
+
+.meta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 16px;
+    margin: 0;
+}
+
+.meta span {
+    display: inline-block;
+    width: 5em;
+}
+
+/* triangle */
+.meta .arrow {
+    display: inline-block;
+    width: 20px;
+    font-size: 1.5em;
+    vertical-align: middle;
+    transform: translateY(2px);
+}
+
+/* DATE,EDITOR */
+.meta span:not(.arrow) {
+    transform: translateY(2px);
+}
+
+.paper h2 {
+    font-size: 20px;
+    border-bottom: 1px solid #526a45;
+    margin-top: 32px
+}
+
+.paper article p {
+    white-space: pre-wrap;
+    line-height: 1.9;
+    margin: 1em 0
+}
+
+.paper figure {
+    margin: 24px 0;
+    text-align: center
+}
+
+.paper figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+    border: 2px solid #526a45
+}
+
+.paper figcaption {
+    font-size: 13px;
+    margin-top: 8px
+}
+
+.end-marker {
+  text-align: right;
+  font-size: 20px;
+}
+
+.paper footer {
+    margin-top: 32px;
+    padding-top: 16px
+}
+
+.paper a {
+    color: #0f380f
+}
+
+.paper a:hover {
+    color: #526a45
+}
+
+.report-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    font-size: 18px;
+}
+
+.report-nav a {
+    color: #a7e633;
+    text-decoration: none;
+}
+
+.report-nav a[aria-disabled='true'] {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.report-nav a[href]:hover {
+    text-decoration: underline;
+}
+
+@media(max-width:500px) {
+    body.blog-detail {
+        padding: 12px 8px 24px
+    }
+
+    .paper {
+        padding-top: 54px
+    }
+
+    .info-grid {
+        gap: 6px;
+    }
+
+    .info-grid .game-frame {
+        padding: 12px;
+    }
+
+    .meta {
+        font-size: 12px;
+    }
+}

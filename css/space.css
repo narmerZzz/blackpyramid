@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+
+  background-color: #02030d;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff 99%, transparent),
+    radial-gradient(1px 1px at 90px 80px, #aaccff 99%, transparent),
+    radial-gradient(2px 2px at 150px 120px, #fff 99%, transparent),
+    radial-gradient(1px 1px at 230px 40px, #8899cc 99%, transparent),
+    radial-gradient(1px 1px at 300px 170px, #fff 99%, transparent),
+    radial-gradient(2px 2px at 370px 60px, #ccdfff 99%, transparent);
+  background-size: 420px 230px;
+  background-repeat: repeat;
+}

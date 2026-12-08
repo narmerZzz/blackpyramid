@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>黒王墓通信</title>
+    <link rel="stylesheet" href="../css/space.css">
+    <link rel="stylesheet" href="../css/blog.css">
+</head>
+
+<body class="blog-detail">
+    <div class="report-layout">
+        <main class="paper">
+            <header class="masthead">
+                <div>黒王墓通信</div><small>vol.1</small>
+                <div class="header-icon"><img src="../images/icon_ueno_green.png" alt="ウエノ駒"></div>
+            </header>
+            <div class="info-grid">
+                <section class="game-frame title-frame">
+                    <h1 class="blog-title">木人作者KP企画の裏側</h1>
+                </section>
+                <section class="game-frame meta">
+                    <div><span class="arrow" aria-hidden="true">▶</span><span>DATE</span>2026/12/08</div>
+                    <div><span class="arrow" aria-hidden="true"></span><span>EDITOR</span>ウエノ</div>
+                </section>
+            </div>
+            <section class="game-frame text-frame">
+                <article id="article"></article>
+                <div class="end-marker" aria-hidden="true">▼</div>
+            </section>
+            <footer><a href="../blog.html">◀ 一覧に戻る</a></footer>
+        </main>
+        <!-- <nav class="report-nav" aria-label="前後の記事">
+            <a id="back" aria-disabled="true">← BACK</a>
+            <a id="next" aria-disabled="true">NEXT →</a>
+        </nav> -->
+    </div>
+    <script>
+        fetch('../articles/article001.html')
+            .then(response => {
+                if (!response.ok) throw new Error('読み込み失敗');
+                return response.text();
+            })
+            .then(html => {
+                document.getElementById('article').innerHTML = html;
+            })
+            .catch(() => {
+                document.getElementById('article').textContent =
+                    '記事を読み込めませんでした。';
+            });
+    </script>
+</body>
+
+</html>
