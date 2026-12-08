@@ -173,7 +173,7 @@ body.blog-detail {
 
     .meta .arrow {
         width: 9px;
-        transform: translate(-2px, 0px);
+        transform: translate(-4px, 0px);
     }
 
     .meta > div {
