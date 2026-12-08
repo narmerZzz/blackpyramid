@@ -172,16 +172,17 @@ body.blog-detail {
     }
 
     .meta .arrow {
-        width: 12px;
+        width: 11px;
+        transform: translateY(1px);
     }
 
     .meta > div {
         position: relative;
-        top: -2px;
+        top: -1px;
     }
 
     #article {
-        font-size: 13px;
+        font-size: 14px;
     }
 
 }
