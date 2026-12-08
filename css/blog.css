@@ -172,8 +172,8 @@ body.blog-detail {
     }
 
     .meta .arrow {
-        width: 11px;
-        transform: translateY(1px);
+        width: 9px;
+        transform: translateY(0px);
     }
 
     .meta > div {
