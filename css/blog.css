@@ -175,8 +175,13 @@ body.blog-detail {
         width: 12px;
     }
 
+    .meta > div {
+        position: relative;
+        top: -2px;
+    }
+
     #article {
-        font-size: 12px;
+        font-size: 13px;
     }
 
 }
