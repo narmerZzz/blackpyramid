@@ -39,7 +39,7 @@ body.blog-detail {
 /* font of article */
 #article {
     font-family: "DotGothic16", sans-serif;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1.9;
     letter-spacing: 0.05em;
 }
@@ -158,6 +158,22 @@ body.blog-detail {
 /* DATE,EDITOR */
 .meta span:not(.arrow) {
     transform: translateY(2px);
+}
+
+/* smartphone */
+@media screen and (max-width: 600px) {
+    .meta {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .meta span:not(.arrow) {
+        width: 4.5em;
+    }
+
+    .meta .arrow {
+        width: 12px;
+    }
 }
 
 .paper h2 {
