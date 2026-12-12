@@ -18,66 +18,66 @@
   <link rel="stylesheet" href="css/window.css">
   <link rel="stylesheet" href="css/space.css">
   <style>
-  /* Scenario title */
-  .content h1 {
-    font-size: clamp(18px, 3vw, 24px);
-    margin: 3px 0 16px;
-    color: #000;
-    font-style: normal;
-    font-weight: bold;
-  }
+    /* Scenario title */
+    .content h1 {
+      font-size: clamp(18px, 3vw, 24px);
+      margin: 3px 0 16px;
+      color: #000;
+      font-style: normal;
+      font-weight: bold;
+    }
 
-  /* Result */
-  .result {
-    font-weight: bold;
-  }
+    /* Result */
+    .result {
+      font-weight: bold;
+    }
 
-  /* Screenshot */
-  .screenshot {
-    display: block;
-    max-width: 100%;
-    width: min(530px, 100%);
-    height: auto;
-    margin: 18px auto 12px;
-    border: 1px solid #555;
-  }
+    /* Screenshot */
+    .screenshot {
+      display: block;
+      max-width: 100%;
+      width: min(530px, 100%);
+      height: auto;
+      margin: 18px auto 12px;
+      border: 1px solid #555;
+    }
 
-  .image-placeholder {
-    width: 100%;
-    max-width: 500px;
-    min-height: 250px;
-    margin: 20px auto;
-    background: #c0c0c0;
-    border: 2px inset #808080;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #666;
-  }
+    .image-placeholder {
+      width: 100%;
+      max-width: 500px;
+      min-height: 250px;
+      margin: 20px auto;
+      background: #c0c0c0;
+      border: 2px inset #808080;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+    }
 
-  /* Review */
-  .review {
-    max-width: 580px;
-    margin: 12px auto 0;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-  }
+    /* Review */
+    .review {
+      max-width: 580px;
+      margin: 12px auto 0;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
 
-  .review h2 {
-    font-size: 15px;
-    margin: 14px 0 5px;
-  }
+    .review h2 {
+      font-size: 15px;
+      margin: 14px 0 5px;
+    }
 
-  .review p {
-    white-space: pre-wrap;
-  }
+    .review p {
+      white-space: pre-wrap;
+    }
 
-  .review #comment {
-    text-align: left;
-    max-width: 480px;
-    margin: 12px auto;
-    line-height: 1.9;
-  }
+    .review #comment {
+      text-align: left;
+      max-width: 480px;
+      margin: 12px auto;
+      line-height: 1.9;
+    }
   </style>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -90,9 +90,15 @@
     <main class="content">
       <h1 id="scenario-title">読み込み中...</h1>
       <p><span id="date"></span></p>
+      <p id="scenario-by-wrap" class="hidden">
+        <b>Scenario By &gt; </b><span id="scenario_by"></span>
+      </p>
       <p><b>KP &gt; </b><span id="kp"></span></p>
       <p><b>PL &gt; </b><span id="pl"></span></p>
       <p><b>PC &gt; </b><span id="pc"></span></p>
+      <p id="kpc-wrap" class="hidden">
+        <b>KPC &gt; </b><span id="kpc"></span>
+      </p>
       <p class="result"><span id="result"></span></p>
       <div id="image-placeholder" class="image-placeholder">[ 画像準備中 ]</div>
       <img class="screenshot hidden" id="screenshot" alt="セッションのスクリーンショット">
@@ -103,20 +109,33 @@
           <a id="fuse-link" href="#" target="_blank" rel="noopener noreferrer">ふせったー　※ネタバレあり※</a>
         </p>
       </section>
-      <p><a href="session-log.html">← 卓報告一覧へ</a></p>
+      <p><a class="back-link" href="session-log.html">← 卓報告一覧へ</a></p>
     </main>
     <div class="status">SESSION LOG　｜　RESULT</div>
   </section>
   <div id="closed" class="closed hidden">
     <p>卓報告を閉じました。</p><button id="reopen" class="winbutton" type="button">ウィンドウを開く</button>
-    <p><a href="session-log.html">← 卓報告一覧へ</a></p>
+    <p><a class="back-link" href="session-log.html">← 卓報告一覧へ</a></p>
   </div>
   <script>
     (async () => {
       const id = "session002";
       const title = document.getElementById('scenario-title');
+
+      const isPrivate = id?.startsWith('session_private');
+
+      const jsonFile = isPrivate
+        ? './sessions_private.json'
+        : './sessions.json';
+
+      if (isPrivate) {
+        document.querySelectorAll('.back-link').forEach(link => {
+          link.href = 'index.html';
+          link.textContent = '← TOPへ';
+        });
+      }
       try {
-        const response = await fetch('./sessions.json');
+        const response = await fetch(jsonFile);
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const sessions = await response.json();
         const session = sessions.find(item => item.id === id);
@@ -131,7 +150,17 @@
         document.getElementById('comment').textContent = session.comment || '';
         const fuseWrap = document.getElementById('fuse-wrap');
         const fuseLink = document.getElementById('fuse-link');
+        // Scenario By
+        if (session.scenario_by?.trim()) {
+          document.getElementById('scenario_by').textContent = session.scenario_by;
+          document.getElementById('scenario-by-wrap').classList.remove('hidden');
+        }
 
+        // KPC
+        if (session.kpc?.length) {
+          document.getElementById('kpc').textContent = session.kpc.join('／');
+          document.getElementById('kpc-wrap').classList.remove('hidden');
+        }
         if (session.fuse) {
           try {
             const url = new URL(session.fuse);
@@ -165,4 +194,5 @@
   </script>
   <script src="js/window.js"></script>
 </body>
+
 </html>
