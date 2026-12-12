@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "sessions.json"
+      - "sessions_private.json"
       - "session-detail.html"
       - "generate-ogp.mjs"
       - ".github/workflows/ogp.yml"
@@ -36,6 +37,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sessions/
+          git add sessions/ sessions_private/
           if ! git diff --cached --quiet; then
             git commit -m "Generate session OGP pages"
             git push
