@@ -2,6 +2,22 @@
   box-sizing: border-box;
 }
 
+/* Font */
+body,
+body * {
+  font-family: 'DotGothic16', sans-serif;
+}
+
+/* Titlebar Font */
+.titlebar,
+.titlebar * {
+  font-family: 'Misaki Gothic', monospace;
+}
+
+.titlebar button {
+  font-family: inherit;
+}
+
 /* Window */
 .window {
   width: min(760px, 100%);

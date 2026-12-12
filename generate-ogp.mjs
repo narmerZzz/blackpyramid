@@ -4,16 +4,9 @@ import path from "node:path";
 
 const baseUrl = "https://narmerzzz.github.io/blackpyramid/";
 
-const sessions = JSON.parse(
-  fs.readFileSync("sessions.json", "utf8")
-);
-
 const template = fs.readFileSync(
   "session-detail.html", "utf8"
 );
-
-const outputDir = "sessions";
-fs.mkdirSync(outputDir, { recursive: true });
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -36,21 +29,28 @@ if (!template.includes("</head>")) {
   throw new Error("テンプレートに </head> がありません");
 }
 
-const generated = new Set();
+function generatePages(jsonFile, outputDir) {
+  const sessions = JSON.parse(
+    fs.readFileSync(jsonFile, "utf8")
+  );
 
-for (const session of sessions) {
-  if (!/^[a-zA-Z0-9_-]+$/.test(session.id)) {
-    throw new Error(`不正なID: ${session.id}`);
-  }
+  fs.mkdirSync(outputDir, { recursive: true });
 
-  const filename = `${session.id}.html`;
-  const pageUrl = new URL(`sessions/${filename}`, baseUrl).href;
+  const generated = new Set();
 
-  const imageUrl = session.image
-    ? new URL(session.image, baseUrl).href
-    : "";
+  for (const session of sessions) {
+    if (!/^[a-zA-Z0-9_-]+$/.test(session.id)) {
+      throw new Error(`不正なID: ${session.id}`);
+    }
 
-  const metadata = `
+    const filename = `${session.id}.html`;
+    const pageUrl = new URL(`${outputDir}/${filename}`, baseUrl).href;
+
+    const imageUrl = session.image
+      ? new URL(session.image, baseUrl).href
+      : "";
+
+    const metadata = `
 <base href="${escapeHtml(baseUrl)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${escapeHtml(session.title)}">
@@ -61,29 +61,33 @@ ${imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}">
 <meta name="twitter:card" content="${imageUrl ? "summary_large_image" : "summary"}">
 `;
 
-  let html = template.replace(
-    /<head>/i,
-    `<head>\n${metadata}`
-  );
+    let html = template.replace(
+      /<head>/i,
+      `<head>\n${metadata}`
+    );
 
-  html = html.replace(
-    idMarker,
-    `const id = ${JSON.stringify(session.id)};`
-  );
+    html = html.replace(
+      idMarker,
+      `const id = ${JSON.stringify(session.id)};`
+    );
 
-  fs.writeFileSync(
-    path.join(outputDir, filename),
-    html
-  );
+    fs.writeFileSync(
+      path.join(outputDir, filename),
+      html
+    );
 
-  generated.add(filename);
-}
-
-// Organize old generated pages from deleted tables
-for (const file of fs.readdirSync(outputDir)) {
-  if (file.endsWith(".html") && !generated.has(file)) {
-    fs.unlinkSync(path.join(outputDir, file));
+    generated.add(filename);
   }
+
+  // Organize old generated pages from deleted tables
+  for (const file of fs.readdirSync(outputDir)) {
+    if (file.endsWith(".html") && !generated.has(file)) {
+      fs.unlinkSync(path.join(outputDir, file));
+    }
+  }
+
+  console.log(`${outputDir}: ${generated.size}件の卓報告ページを生成しました`);
 }
 
-console.log(`${generated.size}件の卓報告ページを生成しました`);
+generatePages("sessions.json", "sessions");
+generatePages("sessions_private.json", "sessions_private");
