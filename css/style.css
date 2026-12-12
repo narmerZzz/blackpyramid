@@ -10,7 +10,7 @@
 /* DotGothic16 */
 @font-face {
   font-family: 'DotGothic16';
-  src: url('../fonts/DotGothic16.ttf') format('truetype');
+  src: url('../fonts/DotGothic16/DotGothic16.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
